@@ -10,7 +10,7 @@ from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
 
 # ==================================================
-# PAGE CONFIGURATION
+# CONFIGURATION
 # ==================================================
 
 st.set_page_config(
@@ -26,17 +26,15 @@ IMAGE_SIZE = (224, 224)
 
 
 # ==================================================
-# CUSTOM DESIGN
+# CUSTOM CSS - BLACK & TEAL
 # ==================================================
 
 st.markdown("""
 <style>
 
-/* Main background */
-
 .stApp {
-    background: #171916;
-    color: #F1EDE4;
+    background: #090D10;
+    color: #EDF5F3;
 }
 
 .block-container {
@@ -47,126 +45,127 @@ st.markdown("""
 /* Sidebar */
 
 [data-testid="stSidebar"] {
-    background: #20231E;
-    border-right: 1px solid #34372F;
+    background: #11191C;
+    border-right: 1px solid #26383A;
 }
 
 [data-testid="stSidebar"] * {
-    color: #EDE8DD;
+    color: #DCE9E6;
 }
 
-/* Typography */
+/* Headings */
 
 h1, h2, h3 {
-    color: #F4EFE5 !important;
+    color: #F2F8F6 !important;
 }
 
 p, label {
-    color: #B9B8AB;
+    color: #A9BBB7;
 }
 
 /* Hero */
 
 .hero {
-    background: linear-gradient(115deg, #292C25, #38372D);
-    border: 1px solid #48483B;
-    border-radius: 24px;
+    background: linear-gradient(120deg, #142A2B, #172323);
+    border: 1px solid #28504C;
+    border-radius: 22px;
     padding: 42px;
     margin-bottom: 30px;
+    position: relative;
 }
 
 .hero-tag {
-    color: #D58A62;
+    color: #00D6B2;
     font-size: 12px;
+    font-weight: 750;
     letter-spacing: 3px;
-    font-weight: 700;
 }
 
 .hero-title {
-    font-size: 43px;
+    color: #F2F8F6;
+    font-size: 44px;
     font-weight: 800;
-    color: #F4EFE5;
-    margin: 18px 0 10px;
+    margin: 17px 0 10px;
 }
 
 .hero-description {
-    color: #C0BDAF;
+    color: #AFC3BE;
     font-size: 16px;
     line-height: 1.7;
-    max-width: 700px;
+    max-width: 750px;
 }
 
-/* Cards */
+/* Panels */
 
 .panel {
-    background: #242720;
-    border: 1px solid #393C32;
-    border-radius: 20px;
-    padding: 25px;
-    min-height: 140px;
-    margin-bottom: 16px;
+    background: #141D20;
+    border: 1px solid #283B3C;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 17px;
 }
 
-.panel-heading {
-    color: #F4EFE5;
+.panel-title {
+    color: #F0F7F5;
     font-size: 21px;
     font-weight: 750;
-    margin-bottom: 7px;
 }
 
-.panel-description {
-    color: #AAA99D;
+.panel-subtitle {
+    color: #91A6A2;
     font-size: 13px;
+    margin-top: 6px;
 }
 
-/* Result */
+/* Result card */
 
 .result-card {
-    background: linear-gradient(130deg, #33372C, #3C352C);
-    border: 1px solid #6D7254;
-    border-radius: 18px;
+    background: linear-gradient(130deg, #123B36, #16302F);
+    border: 1px solid #087C69;
+    border-radius: 17px;
     padding: 24px;
     margin: 18px 0;
 }
 
-.result-label {
-    color: #D58A62;
+.result-tag {
+    color: #68E8CF;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 750;
     letter-spacing: 2px;
 }
 
 .result-name {
-    color: #F4EFE5;
-    font-size: 34px;
+    color: #F3FFFC;
+    font-size: 32px;
     font-weight: 800;
-    margin: 12px 0 5px;
+    margin: 12px 0;
 }
 
 .result-confidence {
-    color: #A8B99A;
+    color: #6EE5CD;
     font-size: 19px;
     font-weight: 700;
 }
 
-/* Statistics */
+/* Metric cards */
 
 .metric-card {
-    background: #242720;
-    border: 1px solid #393C32;
-    border-radius: 16px;
+    background: #141D20;
+    border: 1px solid #283B3C;
+    border-radius: 15px;
     padding: 22px 15px;
+    text-align: center;
     min-height: 105px;
 }
 
 .metric-value {
-    color: #D58A62;
+    color: #00D6B2;
     font-size: 25px;
     font-weight: 800;
 }
 
 .metric-label {
-    color: #B5B4A7;
+    color: #91A6A2;
     font-size: 12px;
     margin-top: 7px;
 }
@@ -174,33 +173,33 @@ p, label {
 /* Buttons */
 
 .stButton > button {
-    background: #C66B42;
-    color: #FFFFFF;
+    background: #00BFA5;
+    color: #071412;
     border: none;
-    border-radius: 11px;
+    border-radius: 10px;
     min-height: 46px;
-    font-weight: 700;
+    font-weight: 750;
     transition: all 0.2s ease;
 }
 
 .stButton > button:hover {
-    background: #DB8057;
-    color: white;
-    transform: translateY(-2px);
+    background: #35E0C2;
+    color: #071412;
     border: none;
+    transform: translateY(-2px);
 }
 
-/* Upload */
+/* Upload area */
 
 [data-testid="stFileUploader"] {
-    background: #20231E;
-    border: 1px dashed #8D795E;
+    background: #101719;
+    border: 1px dashed #347D73;
     border-radius: 14px;
     padding: 12px;
 }
 
 [data-testid="stFileUploader"] * {
-    color: #EDE8DD;
+    color: #E2EFEC;
 }
 
 /* Image */
@@ -210,25 +209,25 @@ p, label {
     overflow: hidden;
 }
 
-/* Progress */
+/* Progress bars */
 
 .stProgress > div > div > div > div {
-    background-color: #C66B42;
+    background-color: #00C9A7;
 }
 
 /* Dividers */
 
 hr {
-    border-color: #393C32;
+    border-color: #283B3C;
 }
 
 /* Footer */
 
 .footer {
     text-align: center;
-    color: #8F9085;
-    font-size: 12px;
+    color: #718681;
     padding: 20px;
+    font-size: 12px;
 }
 
 </style>
@@ -236,11 +235,12 @@ hr {
 
 
 # ==================================================
-# LOAD MODEL
+# MODEL LOADING
 # ==================================================
 
 @st.cache_resource
 def load_model():
+
     return tf.keras.models.load_model(
         MODEL_PATH,
         compile=False
@@ -264,12 +264,7 @@ def prepare_image(image):
 
     image_array = preprocess_input(image_array)
 
-    image_array = np.expand_dims(
-        image_array,
-        axis=0
-    )
-
-    return image_array
+    return np.expand_dims(image_array, axis=0)
 
 
 # ==================================================
@@ -286,26 +281,17 @@ def predict_image(model, image):
     )
 
     if np.asarray(prediction).size != 1:
-        raise ValueError(
-            "Expected a single sigmoid output from the model."
-        )
+        raise ValueError("Expected a single sigmoid output.")
 
     dog_probability = float(
-        np.asarray(prediction).reshape(-1)[0]
-    )
-
-    dog_probability = float(
-        np.clip(dog_probability, 0, 1)
+        np.clip(np.asarray(prediction).reshape(-1)[0], 0, 1)
     )
 
     cat_probability = 1 - dog_probability
 
-    if dog_probability >= 0.5:
-        label = "Dog"
-        confidence = dog_probability
-    else:
-        label = "Cat"
-        confidence = cat_probability
+    label = "Dog" if dog_probability >= 0.5 else "Cat"
+
+    confidence = max(cat_probability, dog_probability)
 
     return {
         "label": label,
@@ -323,11 +309,11 @@ with st.sidebar:
 
     st.markdown("## 🐾 PawVision")
 
-    st.caption("IMAGE CLASSIFICATION STUDIO")
+    st.caption("AI IMAGE CLASSIFICATION")
 
     st.divider()
 
-    st.markdown("### Model Overview")
+    st.markdown("### Model Information")
 
     st.write("**Architecture**")
     st.caption("MobileNetV2")
@@ -338,15 +324,15 @@ with st.sidebar:
     st.write("**Input Resolution**")
     st.caption("224 × 224 RGB")
 
-    st.write("**Classification Type**")
+    st.write("**Classification**")
     st.caption("Binary Classification")
 
     st.divider()
 
     st.markdown("### Supported Classes")
 
-    st.markdown("🐱 **Cat**")
-    st.markdown("🐶 **Dog**")
+    st.write("🐱 Cat")
+    st.write("🐶 Dog")
 
     st.divider()
 
@@ -359,20 +345,19 @@ with st.sidebar:
 
 st.markdown("""
 <div class="hero">
-    <div class="hero-tag">AI IMAGE ANALYSIS / 01</div>
-    <div class="hero-title">Cat & Dog Detector</div>
-    <div class="hero-description">
-        A deep learning image classification system that
-        identifies cats and dogs using a fine-tuned
-        MobileNetV2 architecture.
-        Upload an image and let the model do the analysis.
-    </div>
+<div class="hero-tag">COMPUTER VISION / AI STUDIO</div>
+<div class="hero-title">Cat & Dog Detector</div>
+<div class="hero-description">
+An intelligent image classification application powered by
+MobileNetV2 and transfer learning. Upload an image to identify
+whether it contains a cat or a dog.
+</div>
 </div>
 """, unsafe_allow_html=True)
 
 
 # ==================================================
-# MAIN WORKSPACE
+# MAIN DASHBOARD
 # ==================================================
 
 upload_col, result_col = st.columns(
@@ -382,22 +367,22 @@ upload_col, result_col = st.columns(
 
 
 # ==================================================
-# UPLOAD SECTION
+# UPLOAD PANEL
 # ==================================================
 
 with upload_col:
 
     st.markdown("""
     <div class="panel">
-        <div class="panel-heading">01 / Upload Image</div>
-        <div class="panel-description">
-            Choose a JPG, JPEG or PNG image for analysis.
-        </div>
+    <div class="panel-title">01 / Image Upload</div>
+    <div class="panel-subtitle">
+    Select an image for AI-powered classification.
+    </div>
     </div>
     """, unsafe_allow_html=True)
 
     uploaded_file = st.file_uploader(
-        "Choose an image",
+        "Upload image",
         type=["jpg", "jpeg", "png"],
         label_visibility="collapsed"
     )
@@ -407,49 +392,52 @@ with upload_col:
     if uploaded_file is not None:
 
         try:
+
             image = Image.open(uploaded_file)
             image = ImageOps.exif_transpose(image).convert("RGB")
 
             st.image(
                 image,
-                caption="Selected image",
+                caption="Selected Image",
                 use_container_width=True
             )
 
         except Exception:
-            st.error("Unable to process the uploaded image.")
+
+            st.error("Unable to read this image.")
 
 
 # ==================================================
-# RESULT SECTION
+# RESULT PANEL
 # ==================================================
 
 with result_col:
 
     st.markdown("""
     <div class="panel">
-        <div class="panel-heading">02 / AI Analysis</div>
-        <div class="panel-description">
-            Classification and prediction confidence.
-        </div>
+    <div class="panel-title">02 / Detection Results</div>
+    <div class="panel-subtitle">
+    Prediction and classification confidence.
+    </div>
     </div>
     """, unsafe_allow_html=True)
 
     if image is None:
 
-        st.info("Your prediction will appear here after uploading an image.")
+        st.info("Upload an image to start detection.")
 
     else:
 
         if st.button(
-            "Run Detection  →",
+            "Analyze Image  →",
             use_container_width=True
         ):
 
             try:
 
                 if not MODEL_PATH.exists():
-                    st.error("Model file not found. Check the model filename.")
+
+                    st.error("Model file not found.")
 
                 else:
 
@@ -462,36 +450,35 @@ with result_col:
                     st.session_state["result_file"] = uploaded_file.name
 
             except Exception as e:
+
                 st.error(f"Prediction failed: {e}")
 
     result = st.session_state.get("result")
     result_file = st.session_state.get("result_file")
 
-    # Only display a result for the currently uploaded file
-
-    if uploaded_file is not None and result_file != uploaded_file.name:
+    if uploaded_file and result_file != uploaded_file.name:
         result = None
 
-    if result is not None:
+    if result:
 
         emoji = "🐶" if result["label"] == "Dog" else "🐱"
 
         st.markdown(
             f"""
             <div class="result-card">
-                <div class="result-label">PREDICTION COMPLETE</div>
-                <div class="result-name">
-                    {emoji} {result['label']} Detected
-                </div>
-                <div class="result-confidence">
-                    {result['confidence'] * 100:.2f}% confidence
-                </div>
+            <div class="result-tag">PREDICTION COMPLETE</div>
+            <div class="result-name">
+            {emoji} {result['label']} Detected
+            </div>
+            <div class="result-confidence">
+            {result['confidence'] * 100:.2f}% Confidence
+            </div>
             </div>
             """,
             unsafe_allow_html=True
         )
 
-        st.markdown("### Probability Distribution")
+        st.markdown("### Class Probabilities")
 
         st.write(
             f"🐱 Cat — {result['cat'] * 100:.2f}%"
@@ -505,7 +492,7 @@ with result_col:
 
 
 # ==================================================
-# PERFORMANCE SECTION
+# MODEL PERFORMANCE
 # ==================================================
 
 st.divider()
@@ -513,10 +500,10 @@ st.divider()
 st.markdown("## Model Performance")
 
 st.caption(
-    "Evaluation metrics from the trained classification model."
+    "Evaluation metrics from the trained model."
 )
 
-metric1, metric2, metric3, metric4 = st.columns(4)
+columns = st.columns(4)
 
 metrics = [
     ("98.58%", "Test Accuracy"),
@@ -525,18 +512,15 @@ metrics = [
     ("MobileNetV2", "Architecture")
 ]
 
-for col, (value, label) in zip(
-    [metric1, metric2, metric3, metric4],
-    metrics
-):
+for col, (value, label) in zip(columns, metrics):
 
     with col:
 
         st.markdown(
             f"""
             <div class="metric-card">
-                <div class="metric-value">{value}</div>
-                <div class="metric-label">{label}</div>
+            <div class="metric-value">{value}</div>
+            <div class="metric-label">{label}</div>
             </div>
             """,
             unsafe_allow_html=True
@@ -551,7 +535,7 @@ st.divider()
 
 st.markdown("""
 <div class="footer">
-    PAWVISION · CAT & DOG DETECTOR<br>
-    Powered by TensorFlow, Keras & MobileNetV2
+PAWVISION · CAT & DOG DETECTOR<br>
+POWERED BY TENSORFLOW & MOBILENETV2
 </div>
 """, unsafe_allow_html=True)
